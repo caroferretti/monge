@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONGELOF · Brandbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#F0F4FA;color:#0D1B3E;}
+
+/* PAGE */
+.page{max-width:900px;margin:0 auto;padding:48px 32px;}
+
+/* COVER */
+.cover{background:#0D1B3E;border-radius:24px;padding:56px 48px;margin-bottom:32px;position:relative;overflow:hidden;display:flex;align-items:center;gap:48px;}
+.cover-orb{position:absolute;border-radius:50%;}
+.cover-o1{width:400px;height:400px;background:#1A6DD4;top:-120px;right:-80px;opacity:0.18;}
+.cover-o2{width:280px;height:280px;background:#E8341A;bottom:-60px;right:100px;opacity:0.15;}
+.cover-logo{width:140px;height:140px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 8px 24px rgba(26,109,212,0.5));}
+.cover-text{position:relative;z-index:1;}
+.cover-eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:rgba(255,255,255,0.4);margin-bottom:12px;}
+.cover-title{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:white;line-height:1.05;margin-bottom:8px;}
+.cover-sub{font-size:15px;color:rgba(255,255,255,0.5);margin-bottom:20px;}
+.cover-tagline{font-size:13px;color:#F5A623;font-style:italic;}
+
+/* SECTIONS */
+.sec{background:white;border-radius:20px;padding:36px;margin-bottom:24px;border:1px solid #E8EEF6;}
+.sec-header{display:flex;align-items:baseline;gap:12px;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid #E8EEF6;}
+.sec-num{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:#D8E2F0;}
+.sec-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#0D1B3E;}
+.sec-sub{font-size:13px;color:#7A8EAD;margin-top:3px;}
+
+.label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:#7A8EAD;margin-bottom:12px;}
+
+/* LOGO SECTION */
+.logo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+.logo-box{border-radius:16px;padding:28px;display:flex;flex-direction:column;align-items:center;gap:12px;}
+.logo-box.on-white{background:#ffffff;border:1.5px solid #E8EEF6;}
+.logo-box.on-dark{background:#0D1B3E;}
+.logo-box.on-fog{background:#F0F4FA;border:1.5px solid #E8EEF6;}
+.logo-box img{width:80px;height:80px;object-fit:contain;}
+.logo-name{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:#0D1B3E;}
+.logo-name.w{color:white;}
+.logo-variant{font-size:9px;color:#7A8EAD;text-transform:uppercase;letter-spacing:1.5px;}
+.logo-variant.w{color:rgba(255,255,255,0.4);}
+
+.logo-rules{background:#F0F4FA;border-radius:12px;padding:16px 20px;}
+.rule{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#0D1B3E;margin-bottom:7px;}
+.rule:last-child{margin-bottom:0;}
+.rule-icon{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;}
+.rule-ok{background:#EAF3DE;color:#27500A;}
+.rule-no{background:#FCEBEB;color:#791F1F;}
+
+/* PALETTE */
+.palette-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px;margin-bottom:24px;}
+.swatch{border-radius:14px;overflow:hidden;border:1px solid #E8EEF6;}
+.sw-color{height:72px;}
+.sw-info{padding:10px 12px;background:white;}
+.sw-name{font-size:12px;font-weight:700;color:#0D1B3E;margin-bottom:2px;}
+.sw-hex{font-size:10px;color:#7A8EAD;font-family:monospace;}
+.sw-role{font-size:9px;color:#B0BEC5;text-transform:uppercase;letter-spacing:0.8px;margin-top:3px;}
+
+.grad-bar{height:10px;border-radius:100px;background:linear-gradient(90deg,#1A6DD4,#4A90E2,#4ECDC4,#22C55E,#F5A623,#E8341A);margin-bottom:8px;}
+.grad-stops{display:flex;justify-content:space-between;font-size:9px;font-family:monospace;color:#7A8EAD;}
+
+/* TYPOGRAPHY */
+.type-section{margin-bottom:24px;}
+.type-sample{margin-bottom:6px;}
+.type-meta{font-size:11px;color:#7A8EAD;display:flex;gap:12px;}
+.type-divider{height:1px;background:#E8EEF6;margin:20px 0;}
+
+/* BUTTONS */
+.btn-showcase{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px;}
+.btn{padding:10px 22px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+.btn-primary{background:linear-gradient(135deg,#1A6DD4,#E8341A);color:white;box-shadow:0 4px 14px rgba(26,109,212,0.3);}
+.btn-secondary{background:#0D1B3E;color:white;}
+.btn-outline{background:transparent;color:#1A6DD4;border:1.5px solid #1A6DD4;}
+.btn-ghost{background:#F0F4FA;color:#0D1B3E;}
+.btn-danger{background:linear-gradient(135deg,#E8341A,#c0280e);color:white;}
+
+/* BADGES & TAGS */
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;font-size:11px;font-weight:600;}
+.b-blue{background:#E6F1FB;color:#0C447C;}
+.b-red{background:#FCEBEB;color:#791F1F;}
+.b-green{background:#EAF3DE;color:#27500A;}
+.b-navy{background:#E8EEF6;color:#0D1B3E;}
+.b-amber{background:#FAEEDA;color:#633806;}
+.dot{width:6px;height:6px;border-radius:50%;}
+.tag{display:inline-block;padding:3px 10px;border-radius:100px;font-size:10.5px;font-weight:600;background:#F0F4FA;border:1px solid #D8E2F0;color:#7A8EAD;}
+.tag-ods{background:rgba(13,148,136,0.08);color:#085041;border-color:rgba(13,148,136,0.2);}
+
+/* COMPONENTS */
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+
+.metric-card{background:#F8FAFC;border:1px solid #E8EEF6;border-radius:14px;padding:18px;border-top:3px solid;}
+.mc-label{font-size:10.5px;color:#7A8EAD;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;}
+.mc-val{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;line-height:1;margin-bottom:5px;}
+.mc-delta{font-size:11px;font-weight:600;color:#27500A;}
+
+.match-card{background:white;border:1px solid #E8EEF6;border-radius:14px;padding:16px;display:flex;align-items:flex-start;gap:12px;transition:all 0.2s;}
+.match-ava{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.match-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:2px;}
+.match-type{font-size:11px;color:#7A8EAD;margin-bottom:7px;}
+.match-tags{display:flex;gap:4px;flex-wrap:wrap;}
+.score{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;}
+.score-hi{border:2.5px solid #3B6D11;color:#3B6D11;background:#EAF3DE;}
+
+/* ODS PILLS */
+.ods-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.ods-pill{border-radius:10px;padding:10px;text-align:center;min-width:58px;}
+.ods-num{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:white;line-height:1;}
+.ods-name{font-size:8px;color:rgba(255,255,255,0.85);margin-top:3px;line-height:1.3;}
+
+/* SIDEBAR MOCK */
+.sidebar-mock{background:#0D1B3E;border-radius:16px;padding:20px;width:200px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;font-size:13px;color:#7A8EAD;margin-bottom:4px;}
+.nav-item.active{background:rgba(26,109,212,0.22);color:#5AABFF;font-weight:600;}
+.nav-icon{width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:12px;}
+.nav-icon.active{background:rgba(26,109,212,0.3);}
+
+/* INPUTS */
+.input-showcase{display:flex;flex-direction:column;gap:10px;}
+.inp{padding:10px 14px;border:1.5px solid #D8E2F0;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;color:#0D1B3E;outline:none;width:100%;background:white;}
+.inp:focus{border-color:#1A6DD4;}
+.inp-label{font-size:11.5px;font-weight:600;color:#0D1B3E;margin-bottom:4px;}
+
+/* SPACING TOKENS */
+.spacing-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px;}
+.sp-tok{background:#E6F1FB;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 6px 6px;}
+.sp-lbl{font-size:9px;color:#0C447C;font-weight:700;}
+
+/* RADIUS */
+.radius-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;}
+.rx-box{background:#E6F1FB;border:1px solid #B5D4F4;display:flex;align-items:center;justify-content:center;font-size:10px;color:#0C447C;font-weight:700;width:64px;height:40px;}
+
+/* AVATAR */
+.ava-row{display:flex;gap:8px;align-items:center;margin-bottom:12px;}
+.ava{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;}
+
+/* FOOTER */
+.footer{text-align:center;padding:24px;color:#B0BEC5;font-size:12px;}
+
+/* PRINT */
+@media print{body{background:white;}.page{padding:24px;}.sec{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-orb cover-o1"></div>
+    <div class="cover-orb cover-o2"></div>
+    <img class="cover-logo" src="/mnt/user-data/uploads/ChatGPT_Image_27_mar_2026__23_47_32.png" alt="MONGELOF">
+    <div class="cover-text">
+      <div class="cover-eyebrow">Brand Identity Guidelines</div>
+      <div class="cover-title">MONGELOF</div>
+      <div class="cover-sub">Sistema de identidad visual completo</div>
+      <div class="cover-tagline">Conectando encuentros que generan impacto</div>
+    </div>
+  </div>
+
+  <!-- 1. LOGO -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">01</div>
+      <div>
+        <div class="sec-title">Logo & variantes</div>
+        <div class="sec-sub">Usos correctos del logo en diferentes fondos</div>
+      </div>
+    </div>
+
+    <div class="logo-grid">
+      <div class="logo-box on-white">
+        <img src="/mnt/user-data/uploads/ChatGPT_Image_27_mar_2026__23_47_32.png" alt="MONGELOF">
+        <div class="logo-name">Mongelof</div>
+        <div class="logo-variant">Versión principal</div>
+      </div>
+      <div class="logo-box on-dark">
+        <img src="/mnt/user-data/uploads/ChatGPT_Image_27_mar_2026__23_47_32.png" alt="MONGELOF">
+        <div class="logo-name w">Mongelof</div>
+        <div class="logo-variant w">Sobre oscuro</div>
+      </div>
+      <div class="logo-box on-fog">
+        <img src="/mnt/user-data/uploads/ChatGPT_Image_27_mar_2026__23_47_32.png" alt="MONGELOF">
+        <div class="logo-name">Mongelof</div>
+        <div class="logo-variant">Sobre gris</div>
+      </div>
+    </div>
+
+    <div class="logo-rules">
+      <div class="label">Reglas de uso del logo</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <div class="rule"><div class="rule-icon rule-ok">✓</div>Espacio libre = ½ alto del logo</div>
+        <div class="rule"><div class="rule-icon rule-ok">✓</div>Tamaño mínimo: 32px de alto</div>
+        <div class="rule"><div class="rule-icon rule-ok">✓</div>Usar siempre sobre fondos neutros</div>
+        <div class="rule"><div class="rule-icon rule-ok">✓</div>Preferir versión oscura en fondos claros</div>
+        <div class="rule"><div class="rule-icon rule-no">✗</div>No rotar ni distorsionar</div>
+        <div class="rule"><div class="rule-icon rule-no">✗</div>No cambiar los colores del logo</div>
+        <div class="rule"><div class="rule-icon rule-no">✗</div>No usar sobre fondos muy coloridos</div>
+        <div class="rule"><div class="rule-icon rule-no">✗</div>No separar ícono de texto</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PALETTE -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">02</div>
+      <div>
+        <div class="sec-title">Paleta de colores</div>
+        <div class="sec-sub">Extraída directamente del logo · Azul institucional + Rojo acción</div>
+      </div>
+    </div>
+
+    <div class="label">Colores primarios</div>
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="sw-color" style="background:#0D1B3E;"></div>
+        <div class="sw-info"><div class="sw-name">Navy</div><div class="sw-hex">#0D1B3E</div><div class="sw-role">Primario</div></div>
+      </div>
+      <div class="swatch">
+        <div class="sw-color" style="background:#1A6DD4;"></div>
+        <div class="sw-info"><div class="sw-name">Blue</div><div class="sw-hex">#1A6DD4</div><div class="sw-role">Marca</div></div>
+      </div>
+      <div class="swatch">
+        <div class="sw-color" style="background:#4A90E2;"></div>
+        <div class="sw-info"><div class="sw-name">Blue Light</div><div class="sw-hex">#4A90E2</div><div class="sw-role">Soporte</div></div>
+      </div>
+      <div class="swatch">
+        <div class="sw-color" style="background:#E8341A;"></div>
+        <div class="sw-info"><div class="sw-name">Red</div><div class="sw-hex">#E8341A</div><div class="sw-role">Acción</div></div>
+      </div>
+      <div class="swatch">
+        <div class="sw-color" style="background:#C0280E;"></div>
+        <div class="sw-info"><div class="sw-name">Red Dark</div><div class="sw-hex">#C0280E</div><div class="sw-role">Hover</div></div>
+      </div>
+    </div>
+
+    <div class="label">Colores neutros y soporte</div>
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="sw-color" style="background:#F0F4FA;border:1px solid #E8EEF6;"></div>
+        <div class="sw-info"><div class="sw-name">Fog</div><div class="sw-hex">#F0F4FA</div><div class="sw-role">Fondo página</div></div>
+      </div>
+      <div class="swatch">
+        <div class="sw-color" style="background:#E8EEF6;"></div>
+        <div class="sw-info"><div class="sw-name">Cloud</div><div class="sw-hex">#E8EEF6</div><div class="sw-role">Fondo card</div></div>
+      </div>
+      <div class="swatch">
+        <div class="sw-color" style="background:#D8E2F0;"></div>
+        <div class="sw-info"><div class="sw-name">Border</div><div class="sw-hex">#D8E2F0</div><div class="sw-role">Bordes</div></div>
+      </div>
+      <div class="swatch">
+        <div class="sw-color" style="background:#7A8EAD;"></div>
+        <div class="sw-info"><div class="sw-name">Muted</div><div class="sw-hex">#7A8EAD</div><div class="sw-role">Textos sec.</div></div>
+      </div>
+      <div class="swatch">
+        <div class="sw-color" style="background:#22C55E;"></div>
+        <div class="sw-info"><div class="sw-name">Green</div><div class="sw-hex">#22C55E</div><div class="sw-role">Éxito / delta</div></div>
+      </div>
+    </div>
+
+    <div class="label" style="margin-top:8px;">Gradiente de impacto</div>
+    <div class="grad-bar"></div>
+    <div class="grad-stops">
+      <span>#1A6DD4</span><span>#4A90E2</span><span>#4ECDC4</span><span>#22C55E</span><span>#F5A623</span><span>#E8341A</span>
+    </div>
+    <div style="font-size:11px;color:#7A8EAD;margin-top:8px;">Usar en acentos, barras decorativas y elementos de impacto visual. No aplicar a textos largos.</div>
+  </div>
+
+  <!-- 3. TYPOGRAPHY -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">03</div>
+      <div>
+        <div class="sec-title">Tipografía</div>
+        <div class="sec-sub">Syne para display · DM Sans para cuerpo</div>
+      </div>
+    </div>
+
+    <div class="type-section">
+      <div class="type-sample" style="font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.05;color:#0D1B3E;">Conectando impacto</div>
+      <div class="type-meta"><span>Syne 800</span><span>40px</span><span>Display / Hero</span></div>
+    </div>
+    <div class="type-divider"></div>
+    <div class="type-section">
+      <div class="type-sample" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#0D1B3E;">Matching inteligente por ODS</div>
+      <div class="type-meta"><span>Syne 800</span><span>26px</span><span>Títulos de sección</span></div>
+    </div>
+    <div class="type-divider"></div>
+    <div class="type-section">
+      <div class="type-sample" style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#1A6DD4;">Panel de impacto · Agenda viva</div>
+      <div class="type-meta"><span>Syne 700</span><span>18px</span><span>Subtítulos y card headers</span></div>
+    </div>
+    <div class="type-divider"></div>
+    <div class="type-section">
+      <div class="type-sample" style="font-family:'DM Sans',sans-serif;font-size:15px;font-weight:400;color:#0D1B3E;line-height:1.7;max-width:600px;">La plataforma que une personas, proyectos y organizaciones del ecosistema de la Cámara de Comercio Suizo-Argentina para generar alianzas reales de bien común y amplificar el impacto colectivo.</div>
+      <div class="type-meta"><span>DM Sans 400</span><span>15px</span><span>Cuerpo de texto</span></div>
+    </div>
+    <div class="type-divider"></div>
+    <div class="type-section">
+      <div class="type-sample" style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:#7A8EAD;">ODS · Región · Categoría · Impacto</div>
+      <div class="type-meta"><span>DM Sans 700 uppercase</span><span>11px · 2.5px tracking</span><span>Labels y categorías</span></div>
+    </div>
+  </div>
+
+  <!-- 4. COMPONENTS -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">04</div>
+      <div>
+        <div class="sec-title">Botones & badges</div>
+        <div class="sec-sub">Jerarquía de acciones y estados</div>
+      </div>
+    </div>
+
+    <div class="label">Botones</div>
+    <div class="btn-showcase" style="margin-bottom:24px;">
+      <button class="btn btn-primary">Buscar match →</button>
+      <button class="btn btn-secondary">Conectar</button>
+      <button class="btn btn-outline">Ver ODS</button>
+      <button class="btn btn-ghost">Cancelar</button>
+      <button class="btn btn-danger">Eliminar</button>
+    </div>
+
+    <div class="label">Badges</div>
+    <div class="badge-row" style="margin-bottom:20px;">
+      <span class="badge b-blue"><span class="dot" style="background:#1A6DD4;"></span>Empresa</span>
+      <span class="badge b-red"><span class="dot" style="background:#E8341A;"></span>Startup</span>
+      <span class="badge b-green"><span class="dot" style="background:#3B6D11;"></span>Activo</span>
+      <span class="badge b-navy"><span class="dot" style="background:#0D1B3E;"></span>CCSA</span>
+      <span class="badge b-amber"><span class="dot" style="background:#BA7517;"></span>En proceso</span>
+    </div>
+
+    <div class="label">Tags & filtros</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <span class="tag">Sostenibilidad</span>
+      <span class="tag">Innovación</span>
+      <span class="tag">Comunidad</span>
+      <span class="tag tag-ods">ODS 9</span>
+      <span class="tag tag-ods">ODS 13</span>
+      <span class="tag tag-ods">ODS 17</span>
+    </div>
+  </div>
+
+  <!-- 5. UI COMPONENTS -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">05</div>
+      <div>
+        <div class="sec-title">Componentes de UI</div>
+        <div class="sec-sub">Cards, inputs, avatares y scores de matching</div>
+      </div>
+    </div>
+
+    <div class="comp-grid">
+      <div>
+        <div class="label">Cards de métricas</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+          <div class="metric-card" style="border-top-color:#1A6DD4;flex:1;min-width:120px;">
+            <div class="mc-label">Matches</div>
+            <div class="mc-val" style="color:#1A6DD4;">89</div>
+            <div class="mc-delta">↑ +12 esta semana</div>
+          </div>
+          <div class="metric-card" style="border-top-color:#E8341A;flex:1;min-width:120px;">
+            <div class="mc-label">Alianzas</div>
+            <div class="mc-val" style="color:#E8341A;">34</div>
+            <div class="mc-delta">↑ 4 nuevas</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="label">Scores de matching</div>
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:20px;">
+          <div>
+            <div class="score score-hi">96%</div>
+            <div style="font-size:9px;color:#7A8EAD;text-align:center;margin-top:4px;">Alto</div>
+          </div>
+          <div>
+            <div class="score" style="border:2.5px solid #BA7517;color:#BA7517;background:#FAEEDA;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;">79%</div>
+            <div style="font-size:9px;color:#7A8EAD;text-align:center;margin-top:4px;">Medio</div>
+          </div>
+          <div>
+            <div class="score" style="border:2.5px solid #1A6DD4;color:#1A6DD4;background:#E6F1FB;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;">65%</div>
+            <div style="font-size:9px;color:#7A8EAD;text-align:center;margin-top:4px;">Bajo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="label">Match card</div>
+    <div class="match-card" style="max-width:400px;margin-bottom:20px;">
+      <div class="match-ava" style="background:#E3F2FD;">🔷</div>
+      <div style="flex:1;">
+        <div class="match-name">SwissTech BA</div>
+        <div class="match-type">Empresa Suiza · Tecnología</div>
+        <div class="match-tags">
+          <span class="tag">Innovación</span>
+          <span class="tag">IA ética</span>
+          <span class="tag tag-ods">ODS 9</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+        <div class="score score-hi">91%</div>
+        <div style="font-size:9px;color:#7A8EAD;text-transform:uppercase;">match</div>
+      </div>
+    </div>
+
+    <div class="label">Avatares</div>
+    <div class="ava-row">
+      <div class="ava" style="background:#E6F1FB;color:#0C447C;">GF</div>
+      <div class="ava" style="background:#FCEBEB;color:#791F1F;">SW</div>
+      <div class="ava" style="background:#EAF3DE;color:#27500A;">OT</div>
+      <div class="ava" style="background:#FAEEDA;color:#633806;">MR</div>
+      <div class="ava" style="background:#E8EEF6;color:#0D1B3E;">CC</div>
+    </div>
+
+    <div class="label" style="margin-top:20px;">Inputs</div>
+    <div class="input-showcase" style="max-width:320px;">
+      <div>
+        <div class="inp-label">Nombre del actor</div>
+        <input class="inp" type="text" placeholder="Ej: FundaVerde">
+      </div>
+      <div>
+        <div class="inp-label">Tipo de organización</div>
+        <select class="inp"><option>Empresa</option><option>ONG</option><option>Startup</option></select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ODS -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">06</div>
+      <div>
+        <div class="sec-title">ODS · Objetivos de Desarrollo Sostenible</div>
+        <div class="sec-sub">Los 17 ODS con colores oficiales de la ONU</div>
+      </div>
+    </div>
+    <div class="ods-row" id="ods-pills"></div>
+  </div>
+
+  <!-- 7. NAVIGATION -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">07</div>
+      <div>
+        <div class="sec-title">Navegación · Sidebar</div>
+        <div class="sec-sub">Estructura de navegación principal</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;">
+      <div class="sidebar-mock">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.07);">
+          <img src="/mnt/user-data/uploads/ChatGPT_Image_27_mar_2026__23_47_32.png" style="width:32px;height:32px;object-fit:contain;">
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:white;">Mongelof</div>
+        </div>
+        <div class="nav-item active"><div class="nav-icon active">🏠</div>Inicio</div>
+        <div class="nav-item"><div class="nav-icon">🤝</div>Matching</div>
+        <div class="nav-item"><div class="nav-icon">🌍</div>Filtros ODS</div>
+        <div class="nav-item"><div class="nav-icon">📊</div>Panel Impacto</div>
+        <div class="nav-item"><div class="nav-icon">📅</div>Agenda</div>
+        <div class="nav-item"><div class="nav-icon">👤</div>Mi Perfil</div>
+      </div>
+      <div style="flex:1;min-width:200px;">
+        <div class="label">Tokens de color · Sidebar</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;">
+            <div style="width:28px;height:18px;border-radius:4px;background:#0D1B3E;border:1px solid #D8E2F0;"></div>
+            <span style="color:#7A8EAD;">Fondo</span><span style="font-family:monospace;color:#0D1B3E;">#0D1B3E</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;">
+            <div style="width:28px;height:18px;border-radius:4px;background:rgba(26,109,212,0.22);border:1px solid rgba(26,109,212,0.4);"></div>
+            <span style="color:#7A8EAD;">Item activo</span><span style="font-family:monospace;color:#0D1B3E;">Blue 22%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;">
+            <div style="width:28px;height:18px;border-radius:4px;background:#5AABFF;"></div>
+            <span style="color:#7A8EAD;">Texto activo</span><span style="font-family:monospace;color:#0D1B3E;">#5AABFF</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;">
+            <div style="width:28px;height:18px;border-radius:4px;background:#7A8EAD;"></div>
+            <span style="color:#7A8EAD;">Texto inactivo</span><span style="font-family:monospace;color:#0D1B3E;">#7A8EAD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. SPACING -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-num">08</div>
+      <div>
+        <div class="sec-title">Espaciado & radios</div>
+        <div class="sec-sub">Sistema de espaciado y bordes redondeados</div>
+      </div>
+    </div>
+
+    <div class="label">Escala de espaciado (px)</div>
+    <div class="spacing-row">
+      <div class="sp-tok" style="width:18px;height:18px;"><div class="sp-lbl">4</div></div>
+      <div class="sp-tok" style="width:26px;height:26px;"><div class="sp-lbl">8</div></div>
+      <div class="sp-tok" style="width:34px;height:34px;"><div class="sp-lbl">12</div></div>
+      <div class="sp-tok" style="width:44px;height:44px;"><div class="sp-lbl">16</div></div>
+      <div class="sp-tok" style="width:56px;height:56px;"><div class="sp-lbl">20</div></div>
+      <div class="sp-tok" style="width:72px;height:72px;"><div class="sp-lbl">28</div></div>
+      <div class="sp-tok" style="width:88px;height:88px;"><div class="sp-lbl">32</div></div>
+      <div class="sp-tok" style="width:104px;height:104px;"><div class="sp-lbl">48</div></div>
+    </div>
+
+    <div class="label" style="margin-top:8px;">Border radius</div>
+    <div class="radius-row">
+      <div class="rx-box" style="border-radius:4px;">rx 4</div>
+      <div class="rx-box" style="border-radius:8px;">rx 8</div>
+      <div class="rx-box" style="border-radius:10px;">rx 10</div>
+      <div class="rx-box" style="border-radius:12px;">rx 12</div>
+      <div class="rx-box" style="border-radius:14px;">rx 14</div>
+      <div class="rx-box" style="border-radius:16px;">rx 16</div>
+      <div class="rx-box" style="border-radius:20px;">rx 20</div>
+      <div class="rx-box" style="border-radius:100px;width:80px;">pill</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    MONGELOF · Brandbook v1.0 · 2025 · Cámara de Comercio Suizo-Argentina<br>
+    Gabriela Ferretti Carolina · Conectando encuentros que generan impacto
+  </div>
+
+</div>
+<script>
+const ods=[
+  {n:1,name:"Pobreza",c:"#E5243B"},{n:2,name:"Hambre",c:"#DDA63A"},
+  {n:3,name:"Salud",c:"#4C9F38"},{n:4,name:"Educación",c:"#C5192D"},
+  {n:5,name:"Género",c:"#FF3A21"},{n:6,name:"Agua",c:"#26BDE2"},
+  {n:7,name:"Energía",c:"#FCC30B"},{n:8,name:"Trabajo",c:"#A21942"},
+  {n:9,name:"Industria",c:"#FD6925"},{n:10,name:"Desigualdad",c:"#DD1367"},
+  {n:11,name:"Ciudades",c:"#FD9D24"},{n:12,name:"Producción",c:"#BF8B2E"},
+  {n:13,name:"Clima",c:"#3F7E44"},{n:14,name:"Marina",c:"#0A97D9"},
+  {n:15,name:"Ecosistemas",c:"#56C02B"},{n:16,name:"Paz",c:"#00689D"},
+  {n:17,name:"Alianzas",c:"#19486A"},
+];
+document.getElementById('ods-pills').innerHTML=ods.map(o=>`
+  <div class="ods-pill" style="background:${o.c};">
+    <div class="ods-num">${o.n}</div>
+    <div class="ods-name">${o.name}</div>
+  </div>`).join('');
+</script>
+</body>
+</html>
